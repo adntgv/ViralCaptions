@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ViralCaptions
 
-## Getting Started
+> Auto-transcribe short videos and generate trending caption styles — entirely in your browser.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square)
+![Tailwind](https://img.shields.io/badge/Tailwind-3-38bdf8?style=flat-square)
+![FFmpeg WASM](https://img.shields.io/badge/FFmpeg-WASM-green?style=flat-square)
+
+## Features
+
+- 🎯 **Auto Transcription** — AI-powered speech-to-text via OpenAI Whisper
+- 🎨 **8+ Caption Styles** — TikTok Bold, Netflix, Karaoke, Neon Glow, and more
+- ⚡ **Real-time Preview** — See captions on your video as you edit
+- 📝 **Caption Editor** — Timeline view, edit text, adjust timing, split segments
+- 🔥 **Export with Captions** — Burn subtitles into video using FFmpeg WASM
+- 🔒 **Privacy First** — All processing in your browser. Videos never leave your device.
+
+## Quick Start
 
 ```bash
+# Install dependencies
+npm install
+
+# Start dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build for production
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How It Works
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Upload** — Drag & drop your short video (MP4, MOV, WebM, up to 100MB)
+2. **Transcribe** — Click "Transcribe" to generate captions via Whisper API
+3. **Style** — Choose from 8+ trending caption styles
+4. **Edit** — Fine-tune text and timing in the caption editor
+5. **Export** — Download your video with burned-in captions
 
-## Learn More
+## Configuration
 
-To learn more about Next.js, take a look at the following resources:
+### OpenAI API Key
+The app uses OpenAI's Whisper API for transcription. Set your API key in Settings (gear icon). Your key is stored in localStorage and only sent to OpenAI through our API proxy.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Framework:** Next.js 14 (App Router) + TypeScript
+- **Styling:** Tailwind CSS (dark theme)
+- **Video Processing:** @ffmpeg/ffmpeg (WASM) — client-side
+- **Transcription:** OpenAI Whisper API
+- **State:** React hooks (no external state library)
+- **Storage:** Client-side only, localStorage for settings
 
-## Deploy on Vercel
+## Docker
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+# Build
+docker build -t viralcaptions .
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Run
+docker run -p 3000:3000 viralcaptions
+```
+
+## Architecture
+
+```
+src/
+├── app/
+│   ├── page.tsx              # Landing page
+│   ├── layout.tsx            # Root layout (dark theme)
+│   ├── editor/page.tsx       # Main editor workspace
+│   └── api/transcribe/       # Whisper API proxy
+├── components/
+│   ├── VideoUpload.tsx       # Drag & drop upload
+│   ├── VideoPlayer.tsx       # Video + caption overlay
+│   ├── CaptionEditor.tsx     # Timeline + segment editor
+│   ├── StylePicker.tsx       # Style preset grid
+│   ├── ExportButton.tsx      # FFmpeg WASM export
+│   ├── SettingsModal.tsx     # API key config
+│   ├── Header.tsx            # Top navigation
+│   └── Footer.tsx            # Footer
+└── lib/
+    ├── ffmpeg.ts             # FFmpeg WASM helpers
+    ├── transcribe.ts         # Transcription logic
+    ├── caption-styles.ts     # Style definitions
+    ├── types.ts              # TypeScript types
+    └── utils.ts              # Utility functions
+```
+
+## License
+
+MIT
